@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NATURDAY | PURE FRUIT DELUXE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Prata&display=swap');
+
+        :root {
+            --f-display: 'Prata', serif;
+            --f-body: 'Outfit', sans-serif;
+            --transition-speed: 1s;
+            --bezier-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+            
+            /* NATURDAY LUXURY BRAND CITRUS OPTIMIZED PALETTE */
+            --bg: #0d0603; /* Organic midnight roasted citrus bark */
+            --bg-ambient: #070301;
+            --surface: #170b04; /* Warm earthy mahogany */
+            --surface-card: #221208;
+            --border: rgba(249, 115, 22, 0.16); /* Warm orange glow borders */
+            --border-hover: rgba(249, 115, 22, 0.45);
+            --text-primary: #fffdfa; /* Warm cream */
+            --text-secondary: rgba(255, 253, 250, 0.68);
+            --accent: #f97316; /* Sun-kissed citrus orange */
+            --accent-glow: rgba(249, 115, 22, 0.28);
+            --strip-lighting: rgba(249, 115, 22, 0.08);
+            --overlay-grad: linear-gradient(to bottom, rgba(13, 6, 3, 0.2) 0%, rgba(13, 6, 3, 0) 45%, rgba(13, 6, 3, 0.5) 75%, rgba(7, 3, 1, 0.98) 100%);
+            --phone-bezel: #0a0502;
+            --phone-shadow: 0 35px 75px rgba(249, 115, 22, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--bg-ambient);
+            color: var(--text-primary);
+            font-family: var(--f-body);
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 12px;
+            transition: background 1.2s var(--bezier-cinematic);
+        }
+
+        @media (max-width: 480px) {
+            html, body {
+                height: 100%;
+                min-height: 100vh;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                padding: 0;
+            }
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, var(--accent-glow), transparent 70%);
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* SOUNDTRACK PULSING CONTROLLER */
+        .audio-control {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: rgba(23, 11, 4, 0.85);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 999;
+            backdrop-filter: blur(12px);
+            transition: all 0.5s var(--bezier-cinematic);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+
+        .audio-control:hover {
+            transform: scale(1.05);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .audio-control.playing {
+            border-color: var(--accent);
+            animation: audioPulse 2.5s infinite alternate ease-in-out;
+            background: linear-gradient(135deg, rgba(23, 11, 4, 0.95), var(--accent-glow));
+        }
+
+        @keyframes audioPulse {
+            0% { box-shadow: 0 0 10px rgba(249, 115, 22, 0.2); }
+            100% { box-shadow: 0 0 25px rgba(249, 115, 22, 0.55); }
+        }
+
+        /* DYNAMIC EQUALIZER INDICATORS */
+        .eq-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            width: 14px;
+            height: 12px;
+        }
+
+        .eq-bars .bar {
+            width: 2px;
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 1px;
+            transform-origin: bottom;
+            transform: scaleY(0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .audio-control.playing .eq-bars .bar {
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+
+        .audio-control.playing .eq-bars .bar:nth-child(1) { animation-duration: 0.6s; animation-delay: 0.1s; }
+        .audio-control.playing .eq-bars .bar:nth-child(2) { animation-duration: 0.9s; animation-delay: 0.3s; }
+        .audio-control.playing .eq-bars .bar:nth-child(3) { animation-duration: 0.75s; animation-delay: 0.2s; }
+
+        @keyframes bounce {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1); }
+        }
+
+        /* --- PHONE CANVAS SETUP --- */
+        .phone-wrapper {
+            position: relative;
+            width: 390px;
+            height: 844px;
+            background: var(--phone-bezel);
+            border-radius: 54px;
+            padding: 11px;
+            box-shadow: var(--phone-shadow);
+            border: 1px solid var(--border);
+            z-index: 10;
+            transition: all 1.2s var(--bezier-cinematic);
+            overflow: hidden;
+        }
+
+        @media (max-width: 480px), (max-height: 860px) {
+            .phone-wrapper {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                padding: 0;
+                box-shadow: none;
+                border: none;
+            }
+            .phone-bezel-details { display: none !important; }
+        }
+
+        .phone-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg);
+            border-radius: 43px;
+            overflow: hidden;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 1.2s var(--bezier-cinematic);
+        }
+
+        @media (max-width: 480px), (max-height: 860px) {
+            .phone-screen { border-radius: 0; }
+        }
+
+        /* --- NOTCH & STATUS BAR --- */
+        .phone-bezel-details {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .notch {
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 28px;
+            background: #000;
+            border-radius: 20px;
+            z-index: 101;
+        }
+
+        .camera-lens {
+            width: 10px;
+            height: 10px;
+            background: #0a0502;
+            border-radius: 50%;
+            position: absolute;
+            right: 20px;
+            top: 9px;
+            box-shadow: inset 0 0 3px rgba(255,255,255,0.3);
+        }
+
+        .status-bar {
+            position: absolute;
+            top: 25px;
+            width: 100%;
+            padding: 0 42px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-primary);
+            z-index: 99;
+            opacity: 0.85;
+        }
+
+        .status-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .battery-icon {
+            width: 17px;
+            height: 9px;
+            border: 1px solid var(--text-primary);
+            border-radius: 2.5px;
+            padding: 1px;
+            display: inline-block;
+        }
+
+        .battery-fill {
+            width: 100%;
+            height: 100%;
+            background: var(--text-primary);
+            border-radius: 1px;
+        }
+
+        /* --- GLOWING LUX LIGHTING STRIPS --- */
+        .strip-light {
+            position: absolute;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+            box-shadow: 0 0 12px var(--accent);
+            opacity: 0.25;
+            z-index: 4;
+            animation: stripPulse 3.5s infinite alternate ease-in-out;
+        }
+        .strip-left { left: 0; }
+        .strip-right { right: 0; }
+
+        @keyframes stripPulse {
+            0% { opacity: 0.15; transform: scaleY(0.96); }
+            100% { opacity: 0.45; transform: scaleY(1.03); }
+        }
+
+        /* --- CLASSIC WATER DROPLET SIMULATION --- */
+        .water-drops-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+            opacity: 0.65;
+        }
+
+        .droplet {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            backdrop-filter: blur(1px);
+            box-shadow: inset -1px -1px 3px rgba(0, 0, 0, 0.45), inset 1px 1px 2px rgba(255, 255, 255, 0.3), 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- BILLBOARD CAROUSEL --- */
+        .billboard-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed) var(--bezier-cinematic), visibility var(--transition-speed) var(--bezier-cinematic);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 20;
+        }
+
+        .slide-bg-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+        }
+
+        .slide-bg-image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            opacity: 0.95;
+            filter: brightness(0.7) contrast(1.05); /* Organic dimming for ultimate readability */
+            transform: scale(0.96) translateY(6px);
+        }
+
+        @keyframes billboardCinematicMotion {
+            0% {
+                transform: scale(0.96) translateY(6px);
+                filter: brightness(0.6) contrast(1.02);
+            }
+            100% {
+                transform: scale(1.03) translateY(-6px);
+                filter: brightness(0.78) contrast(1.06);
+            }
+        }
+
+        .slide.active .slide-bg-image {
+            animation: billboardCinematicMotion 6.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* TEXT CONTENT OVERLAY AT THE BOTTOM */
+        .slide-text-content {
+            position: absolute;
+            bottom: 120px;
+            left: 0;
+            right: 0;
+            padding: 0 24px;
+            z-index: 15;
+            text-align: center;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .slide-headline {
+            font-family: var(--f-display);
+            font-size: 21px;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 15px rgba(249, 115, 22, 0.45);
+            line-height: 1.3;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+
+        .slide-description {
+            font-family: var(--f-body);
+            font-size: 11.5px;
+            font-weight: 500;
+            color: rgba(255, 253, 250, 0.88);
+            letter-spacing: 0.06em;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
+        }
+
+        .slide.active .slide-headline,
+        .slide.active .slide-description {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: var(--overlay-grad);
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        /* PROGRESS TRACK LINES */
+        .progress-indicators {
+            position: absolute;
+            top: 60px;
+            left: 20px;
+            right: 20px;
+            height: 3px;
+            display: flex;
+            gap: 5px;
+            z-index: 101;
+        }
+
+        .indicator-track {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .indicator-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--accent);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+        }
+
+        /* LUXURY BRAND SIGNATURE NAVIGATION AREA */
+        .top-brand-bar {
+            position: absolute;
+            top: 72px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 105;
+            background: transparent;
+            border: none;
+            padding: 0;
+            box-shadow: none;
+        }
+
+        .brand-signature {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .brand-sig-title {
+            font-family: var(--f-display);
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .brand-sig-sub {
+            font-family: var(--f-body);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--accent);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+            text-transform: uppercase;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(13, 6, 3, 0.75);
+            border: 1px solid rgba(249, 115, 22, 0.24);
+            padding: 5px 12px;
+            border-radius: 100px;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffffff;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .status-dot {
+            width: 6.5px;
+            height: 6.5px;
+            border-radius: 50%;
+            display: inline-block;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+            animation: pulse-dot 2s infinite alternate;
+        }
+
+        @keyframes pulse-dot {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* --- SOLID GLASS REFLECTION LAYER --- */
+        .glass-reflection {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0.01) 60%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            z-index: 102;
+        }
+
+        /* --- BOTTOM NAVIGATION DOCK (FOOTER BILLBOARD CTAs) --- */
+        .phone-footer-dock {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(13, 6, 3, 0.94);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 4px 10px 14px 10px;
+            z-index: 120;
+        }
+
+        .dock-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.4s var(--bezier-cinematic);
+            flex: 1;
+            text-decoration: none;
+        }
+
+        .dock-btn.active, .dock-btn:hover {
+            color: var(--accent);
+        }
+
+        .dock-icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            transition: transform 0.4s var(--bezier-cinematic);
+        }
+
+        .dock-btn:hover .dock-icon {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .dock-label {
+            font-size: 7.5px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.1;
+            max-width: 80px;
+        }
+
+        .home-indicator {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 2px;
+            z-index: 121;
+            pointer-events: none;
+        }
+
+        /* --- EDITORIAL SLIDE-UP STORIES SHEET (EXPLORE FLAVOURS) --- */
+        .gallery-sheet {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            height: 82%;
+            background-color: var(--surface);
+            border-top-left-radius: 32px;
+            border-top-right-radius: 32px;
+            border-top: 2px solid var(--accent);
+            z-index: 150;
+            transition: bottom 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 -20px 50px rgba(0,0,0,0.8);
+        }
+
+        .gallery-sheet.active {
+            bottom: 0;
+        }
+
+        .gallery-header-section {
+            padding: 22px 24px 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(249, 115, 22, 0.1);
+        }
+
+        .gallery-sheet-title {
+            font-family: var(--f-display);
+            font-size: 20px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .gallery-sheet-subtitle {
+            font-size: 9px;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        .btn-close-gallery {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close-gallery:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .gallery-grid {
+            padding: 24px 24px 90px 24px;
+            overflow-y: auto;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gallery-grid::-webkit-scrollbar {
+            width: 4px;
+        }
+        .gallery-grid::-webkit-scrollbar-thumb {
+            background: rgba(249, 115, 22, 0.2);
+            border-radius: 4px;
+        }
+
+        /* WHY NATURDAY BENTO BOXES */
+        .brand-story-intro {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .brand-story-quote {
+            font-family: var(--f-display);
+            font-size: 16px;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.5;
+            margin-bottom: 6px;
+            position: relative;
+        }
+        .brand-story-support {
+            font-size: 11px;
+            color: var(--text-secondary);
+            letter-spacing: 0.02em;
+            line-height: 1.6;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .bento-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.4s var(--bezier-cinematic);
+        }
+
+        .bento-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 20px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .bento-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .bento-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .bento-desc {
+            font-size: 9.5px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* PREMIUM CAMPAIGN EDITORIAL SLIDES */
+        .editorial-campaign-heading {
+            font-family: var(--f-display);
+            font-size: 14px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(249, 115, 22, 0.15);
+            padding-bottom: 6px;
+            margin-top: 10px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .campaign-card {
+            background: linear-gradient(to bottom, #170b04 0%, #0d0603 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.4s ease;
+        }
+
+        .campaign-card:hover {
+            border-color: var(--accent);
+        }
+
+        .campaign-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .campaign-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s var(--bezier-cinematic);
+        }
+
+        .campaign-card:hover .campaign-img {
+            transform: scale(1);
+        }
+
+        .campaign-details {
+            padding: 18px;
+            border-top: 1px solid rgba(249, 115, 22, 0.1);
+            text-align: center;
+        }
+
+        .campaign-slide-num {
+            font-size: 8px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .campaign-title {
+            font-family: var(--f-display);
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .campaign-bullets {
+            font-size: 10px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* --- PREMIUM TOAST ALERTS --- */
+        .toast-popup {
+            position: absolute;
+            bottom: 94px;
+            left: 20px;
+            right: 20px;
+            background: rgba(13, 6, 3, 0.96);
+            border: 1px solid var(--accent);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 300;
+            transform: translateY(115%);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast-popup.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-text {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .wa-svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* EXPERIENCE BRAND CONTAINER */
+        .experience-foot-text {
+            text-align: center;
+            font-size: 8px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.28);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 24px;
+            border-top: 1px dashed rgba(249, 115, 22, 0.1);
+            padding-top: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- MAIN IMMERSIVE MOBILE BILLBOARD FRAME -->
+    <div class="phone-wrapper">
+        
+        <!-- PHONE CHASSIS DETAIL -->
+        <div class="phone-bezel-details">
+            <div class="notch">
+                <div class="camera-lens"></div>
+            </div>
+            <div class="status-bar">
+                <div id="live-phone-time">10:42</div>
+                <div class="status-bar-right">
+                    <span>5G</span>
+                    <div class="battery-icon">
+                        <div class="battery-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULATED BILLBOARD HIGH-END SCREEN -->
+        <div class="phone-screen">
+            
+            <!-- EXCLUSIVE CITRUS STRIP LIGHTING -->
+            <div class="strip-light strip-left"></div>
+            <div class="strip-light strip-right"></div>
+            <div class="glass-reflection"></div>
+
+            <!-- STORIES BAR PROGRESS TIMELINE -->
+            <div class="progress-indicators" id="progress-container"></div>
+
+            <!-- BRAND SIGNATURE NAVIGATION HEADER -->
+            <div class="top-brand-bar">
+                <div class="brand-signature">
+                    <span class="brand-sig-title">NATURDAY</span>
+                    <span class="brand-sig-sub">PURE FRUIT DELUXE</span>
+                </div>
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span>ZIMBABWEAN PRIDE 🇿🇼</span>
+                </div>
+            </div>
+
+            <!-- CAROUSEL BILLBOARD VIEWER -->
+            <div class="billboard-container" id="slides-master"></div>
+
+            <!-- SLIDE-UP DYNAMIC CAMPAIGN & STORIES SHEET -->
+            <div class="gallery-sheet" id="gallery-drawer">
+                <div class="gallery-header-section">
+                    <div>
+                        <div class="gallery-sheet-title">NATURDAY FLAVOURS</div>
+                        <div class="gallery-sheet-subtitle">PURE FRUIT DELUXE EXPERIENCE</div>
+                    </div>
+                    <button class="btn-close-gallery" onclick="closeStyleGallery()">&times;</button>
+                </div>
+                
+                <div class="gallery-grid" id="gallery-grid-container">
+                    
+                    <div id="campaign-cards-rack" class="flex flex-col gap-4">
+                        <!-- Campaign Cards will populate dynamically in JS to utilize strict, exact supplied media URLs -->
+                    </div>
+
+                    <div class="experience-foot-text">
+                        Powered by The WarStreet Experience Model
+                    </div>
+                </div>
+            </div>
+
+            <!-- LUXURY TOAST NOTIFIER -->
+            <div class="toast-popup" id="toast-notif">
+                <div class="toast-text" id="toast-inner-content"></div>
+            </div>
+
+            <!-- BOTTOM DOCK CONTROLLER (FOOTER BILLBOARD CTAs) -->
+            <div class="phone-footer-dock">
+                <button class="dock-btn active" id="dock-billboard-nav" onclick="closeStyleGallery()">
+                    <svg class="dock-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+                    </svg>
+                    <span class="dock-label">EXPLORE NATURDAY</span>
+                </button>
+                <button class="dock-btn" id="dock-gallery-nav" onclick="openStyleGallery()">
+                    <svg class="dock-icon" viewBox="0 0 24 24">
+                        <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0-2-.9-2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
+                    </svg>
+                    <span class="dock-label">VIEW FLAVOURS</span>
+                </button>
+                <button class="dock-btn" id="dock-order-nav" onclick="connectToWhatsApp()">
+                    <svg class="dock-icon" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.1 1.4 4.8 1.4 5.3 0 9.7-4.4 9.7-9.7 0-2.6-1-5-2.8-6.8-1.8-1.8-4.2-2.8-6.9-2.8-5.3 0-9.7 4.4-9.7 9.7 0 1.9.5 3.7 1.5 5.3l-.3 1.1-.3 1.1 1.1-.3.9-.3zM18.1 14.8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-1.1-.5-1.9-1-2.7-1.7-.8-.7-1.4-1.5-1.7-2-.3-.5 0-.7.2-.9.1-.1.3-.4.4-.6.1-.2.2-.3.3-.5.1-.2 0-.4-.1-.5-.1-.2-.7-1.8-.9-2.4-.3-.6-.5-.5-.7-.5h-.7c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.2.8.3 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.2-.3-.3-.7-.6z"/>
+                    </svg>
+                    <span class="dock-label">LEARN MORE</span>
+                </button>
+                <button class="dock-btn" id="dock-share-nav" onclick="shareExperience()">
+                    <svg class="dock-icon" viewBox="0 0 24 24">
+                        <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.8 2.04.8 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.8l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+                    </svg>
+                    <span class="dock-label">SHARE EXPERIENCE</span>
+                </button>
+            </div>
+
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <!-- DYNAMIC SOUND CONTROLLER BUTTON (TOP-RIGHT INTERACTION) -->
+    <div class="audio-control" id="audio-control-btn" onclick="toggleAudio()">
+        <div class="eq-bars">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <span id="audio-visual-state">SOUND OFF</span>
+    </div>
+
+    <!-- CAROUSEL ROTATION & BOOKING ENGINE LOGIC -->
+    <script>
+        const BRAND = {
+            name: "NATURDAY",
+            tagline: "PURE FRUIT DELUXE",
+            supportingText: "Real Fruit. Real Taste. Real Goodness. Proudly Zimbabwean.",
+            whatsappNumber: "263785980214",
+            slides: [
+                {
+                    id: "naturday_campaign_hero",
+                    title: "PURE FRUIT DELUXE",
+                    description: "Real Fruit &bull; Real Taste &bull; Real Goodness.",
+                    bullets: "Sun-Drenched Citrus &bull; Dynamic Hydration &bull; Sun-Kissed Zimbabwean Feel",
+                    image: "https://pub-b44d8639cb1341e5a4e080defd609e1b.r2.dev/Naturday/Naturday_mobile.webp"
+                },
+                {
+                    id: "naturday_campaign_supermarket",
+                    title: "NOW AVAILABLE ACROSS ZIMBABWE",
+                    description: "Find Naturday in supermarkets, retail stores and selected outlets nationwide.",
+                    bullets: "Widespread Daily Availability &bull; Selected Retail Partners Nationwide",
+                    image: "https://pub-b44d8639cb1341e5a4e080defd609e1b.r2.dev/Naturday/Naturday_Supermarket_mobile.webp"
+                },
+                {
+                    id: "naturday_campaign_orange",
+                    title: "ORANGE FRUIT NECTAR BLEND",
+                    description: "Refreshing taste &bull; Rich fruit flavour &bull; Premium everyday enjoyment.",
+                    bullets: "Perfect Sweet Orange Glow &bull; Zesty Citrus Aura &bull; Pure Fresh Hydration",
+                    image: "https://pub-b44d8639cb1341e5a4e080defd609e1b.r2.dev/Naturday/Naturday_Orange_mobile.webp"
+                },
+                {
+                    id: "naturday_campaign_flavours",
+                    title: "FOUR SIGNATURE FLAVOURS",
+                    description: "Guava, Apple, Pineapple, and Orange &bull; Premium Zimbabwean fruit feel.",
+                    bullets: "Velvety Guava &bull; Crisp Apple &bull; Golden Pineapple &bull; Zesty Orange Nectar",
+                    image: "https://pub-b44d8639cb1341e5a4e080defd609e1b.r2.dev/Naturday/Naturday_mobile.webp"
+                }
+            ]
+        };
+
+        let currentActiveSlide = 0;
+        const slideDuration = 6500; // Optimal slide rotating speed 
+        let slideTimer = null;
+        let progressInterval = null;
+        let isGalleryOpen = false;
+
+        // AMBIENT SOUND DESIGN TRACK (SUMMER CITRUS CHILL INTEGRATION)
+        let fadeInterval = null;
+        const audioObj = new Audio("https://pub-b44d8639cb1341e5a4e080defd609e1b.r2.dev/NuttyBiko/Natty%20Biko%20Peanut%20Butter.mp3");
+        audioObj.loop = true;
+        audioObj.volume = 0;
+
+        // WHATSAPP INTERACTION ROUTED TO +263 78 598 0214
+        function connectToWhatsApp() {
+            const text = `Hello NATURDAY,
+
+I am experiencing your premium mobile billboard and would love to learn more about the NATURDAY Pure Fruit Deluxe experience!
+
+Proudly Zimbabwean 🇿🇼`;
+            const url = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(text)}`;
+            showToast("Drafting NATURDAY Brand Inquiry...");
+            window.open(url, '_blank');
+        }
+
+        // WATER DROPLET GENERATION FOR ORANGE/CITRUS ATMOSPHERE
+        function createCitrusWaterDroplets() {
+            const container = document.createElement("div");
+            container.className = "water-drops-container";
+            document.querySelector(".phone-screen").appendChild(container);
+
+            const screenWidth = 390;
+            const screenHeight = 844;
+            const dropCount = 22;
+
+            for (let i = 0; i < dropCount; i++) {
+                const drop = document.createElement("div");
+                drop.className = "droplet";
+                
+                // Random elegant sizes (representing morning condensation)
+                const size = Math.random() * 5 + 3; // 3px to 8px
+                drop.style.width = `${size}px`;
+                drop.style.height = `${size * 1.25}px`; // slightly elongated drop shape
+                
+                // Random position inside screen boundaries
+                drop.style.left = `${Math.random() * 90 + 5}%`;
+                drop.style.top = `${Math.random() * 80 + 10}%`;
+                
+                // Subtle random opacity for organic reflections
+                drop.style.opacity = Math.random() * 0.4 + 0.3;
+                
+                container.appendChild(drop);
+            }
+        }
+
+        // BUILD DIGITAL BRAND CAROUSEL SLIDES (CLEAN - BOTTLES DOMINATE SCREENS)
+        function buildApplet() {
+            const master = document.getElementById("slides-master");
+            const progressContainer = document.getElementById("progress-container");
+            const campaignRack = document.getElementById("campaign-cards-rack");
+
+            master.innerHTML = "";
+            progressContainer.innerHTML = "";
+            campaignRack.innerHTML = "";
+
+            // 1. Populate clean showcase slides
+            BRAND.slides.forEach((c, idx) => {
+                const slide = document.createElement("div");
+                slide.className = `slide ${idx === 0 ? "active" : ""}`;
+                slide.id = `slide-${idx}`;
+
+                slide.innerHTML = `
+                    <div class="slide-bg-container">
+                        <img src="${c.image}" class="slide-bg-image" alt="NATURDAY - ${c.title}">
+                    </div>
+                    <div class="slide-text-content">
+                        <h2 class="slide-headline">${c.title}</h2>
+                        <p class="slide-description">${c.description}</p>
+                    </div>
+                    <div class="slide-overlay"></div>
+                `;
+                master.appendChild(slide);
+
+                // 2. Stories progress ticks
+                const progressTrack = document.createElement("div");
+                progressTrack.className = "indicator-track";
+                progressTrack.innerHTML = `<div class="indicator-fill" id="indicator-fill-${idx}"></div>`;
+                progressContainer.appendChild(progressTrack);
+
+                // 3. Editorial Flavour Sheets Cards
+                const card = document.createElement("div");
+                card.className = "campaign-card";
+                card.innerHTML = `
+                    <div class="campaign-img-wrapper">
+                        <img src="${c.image}" class="campaign-img" alt="${c.title}">
+                    </div>
+                    <div class="campaign-details">
+                        <div class="campaign-slide-num">CAMPAIGN SLIDE 0${idx + 1}</div>
+                        <div class="campaign-title">${c.title}</div>
+                        <div class="campaign-bullets">${c.bullets}</div>
+                    </div>
+                `;
+                campaignRack.appendChild(card);
+            });
+
+            // Start timeline carousel
+            startCarousel();
+        }
+
+        // TIMELINE & AUTOMATIC SLIDESHOW LOOP
+        function startCarousel() {
+            stopCarousel();
+            if (!isGalleryOpen) {
+                runTimeline();
+            }
+        }
+
+        function stopCarousel() {
+            clearTimeout(slideTimer);
+            cancelAnimationFrame(progressInterval);
+        }
+
+        function runTimeline() {
+            const totalSlides = BRAND.slides.length;
+            const activeFill = document.getElementById(`indicator-fill-${currentActiveSlide}`);
+
+            // Clear visual indicators for previous runs
+            for (let i = 0; i < totalSlides; i++) {
+                const fill = document.getElementById(`indicator-fill-${i}`);
+                if (fill) {
+                    fill.style.width = i < currentActiveSlide ? "100%" : "0%";
+                }
+            }
+
+            let start = null;
+            function step(timestamp) {
+                if (!start) start = timestamp;
+                const elapsed = timestamp - start;
+                const percent = Math.min((elapsed / slideDuration) * 100, 100);
+
+                if (activeFill) {
+                    activeFill.style.width = `${percent}%`;
+                }
+
+                if (elapsed < slideDuration) {
+                    progressInterval = requestAnimationFrame(step);
+                } else {
+                    changeToNextSlide();
+                }
+            }
+            progressInterval = requestAnimationFrame(step);
+        }
+
+        function changeToNextSlide() {
+            const totalSlides = BRAND.slides.length;
+            const currentEl = document.getElementById(`slide-${currentActiveSlide}`);
+            currentActiveSlide = (currentActiveSlide + 1) % totalSlides;
+            const nextEl = document.getElementById(`slide-${currentActiveSlide}`);
+
+            if (currentEl) currentEl.classList.remove("active");
+            if (nextEl) nextEl.classList.add("active");
+
+            runTimeline();
+        }
+
+        // DYNAMICS DRAWERS CONTROLLER
+        function openStyleGallery() {
+            isGalleryOpen = true;
+            stopCarousel();
+            document.getElementById("gallery-drawer").classList.add("active");
+            document.getElementById("dock-gallery-nav").classList.add("active");
+            document.getElementById("dock-billboard-nav").classList.remove("active");
+        }
+
+        function closeStyleGallery() {
+            isGalleryOpen = false;
+            document.getElementById("gallery-drawer").classList.remove("active");
+            document.getElementById("dock-gallery-nav").classList.remove("active");
+            document.getElementById("dock-billboard-nav").classList.add("active");
+            startCarousel();
+        }
+
+        // FADE MUSIC ENGINES & ACTIONS
+        function playAudio() {
+            clearInterval(fadeInterval);
+            try {
+                if (audioObj.paused) {
+                    audioObj.volume = 0;
+                    audioObj.play().then(() => {
+                        fadeVolume(0.85);
+                    }).catch(err => {
+                        console.log("Autoplay policies caught sound trigger. Listening closely for gestures.");
+                    });
+                } else {
+                    fadeVolume(0.85);
+                }
+            } catch (e) {
+                console.log(e);
+            }
+        }
+
+        function pauseAudio() {
+            clearInterval(fadeInterval);
+            fadeVolume(0, true);
+        }
+
+        function fadeVolume(targetVol, stopAfter = false) {
+            const step = 0.05;
+            fadeInterval = setInterval(() => {
+                if (stopAfter) {
+                    if (audioObj.volume > step) {
+                        audioObj.volume -= step;
+                    } else {
+                        audioObj.volume = 0;
+                        audioObj.pause();
+                        clearInterval(fadeInterval);
+                    }
+                } else {
+                    if (audioObj.volume < targetVol - step) {
+                        audioObj.volume += step;
+                    } else {
+                        audioObj.volume = targetVol;
+                        clearInterval(fadeInterval);
+                    }
+                }
+            }, 50);
+        }
+
+        function toggleAudio() {
+            const btn = document.getElementById("audio-control-btn");
+            const label = document.getElementById("audio-visual-state");
+
+            if (audioObj.paused) {
+                playAudio();
+                if (btn) btn.classList.add("playing");
+                if (label) label.textContent = "SOUND ON";
+                sessionStorage.setItem("naturday_sound", "playing");
+                showToast("🔊 NATURDAY fresh ambient atmosphere active.");
+            } else {
+                pauseAudio();
+                if (btn) btn.classList.remove("playing");
+                if (label) label.textContent = "SOUND OFF";
+                sessionStorage.setItem("naturday_sound", "paused");
+                showToast("🔇 Ambient soundtrack faded out.");
+            }
+        }
+
+        // Auto-resume sound state if saved in sessionStorage upon initial gesture
+        document.addEventListener("click", () => {
+            if (sessionStorage.getItem("naturday_sound") === "playing" && audioObj.paused) {
+                const btn = document.getElementById("audio-control-btn");
+                const label = document.getElementById("audio-visual-state");
+                playAudio();
+                if (btn) btn.classList.add("playing");
+                if (label) label.textContent = "SOUND ON";
+            }
+        }, { once: true });
+
+        // SHARE EXPERIENCE
+        function shareExperience() {
+            const shareData = {
+                title: "NATURDAY Brand Experience",
+                text: "Real Fruit. Real Taste. Real Goodness. Experience NATURDAY Pure Fruit Deluxe.",
+                url: window.location.href
+            };
+            if (navigator.share) {
+                navigator.share(shareData)
+                    .then(() => showToast("NATURDAY shared successfully!"))
+                    .catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href)
+                    .then(() => showToast("Copied Experience link to clipboard!"))
+                    .catch(() => showToast("Could not copy experience link."));
+            }
+        }
+
+        // PLATFORM TOAST NOTIFICATION
+        function showToast(text) {
+            const toast = document.getElementById("toast-notif");
+            const inner = document.getElementById("toast-inner-content");
+            if (toast && inner) {
+                inner.innerHTML = `<span>✨</span> ${text}`;
+                toast.classList.add("active");
+                setTimeout(() => {
+                    toast.classList.remove("active");
+                }, 2800);
+            }
+        }
+
+        // LIVE DEVICE CLOCK LOGIC
+        function runLiveDeviceClock() {
+            function update() {
+                const now = new Date();
+                let hours = now.getHours();
+                let minutes = now.getMinutes();
+                hours = hours < 10 ? '0' + hours : hours;
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                document.getElementById("live-phone-time").textContent = `${hours}:${minutes}`;
+            }
+            update();
+            setInterval(update, 30000); // sync every half minute
+        }
+
+        // BOOT SYSTEM
+        buildApplet();
+        createCitrusWaterDroplets();
+        runLiveDeviceClock();
+    </script>
+</body>
+</html>
